@@ -57,6 +57,7 @@
   /* 상단 */
   .top { padding: 14px 0 6px; }
   .top h1 { font-size: 20px; margin: 0 0 10px; letter-spacing: -0.3px; }
+  .top h1 .title-date { font-size: 17px; font-weight: 600; color: var(--sub); }
   .tabs { display: flex; gap: 4px; padding: 4px; background: #e3e7ef; border-radius: 12px; }
   .tab { flex: 1; min-height: 44px; border: 0; border-radius: 9px; background: transparent; font-weight: 600; color: var(--sub); }
   .tab[aria-selected="true"] { background: #fff; color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
@@ -142,7 +143,7 @@
 <body>
 <div class="app">
   <header class="top">
-    <h1>오늘 계획</h1>
+    <h1>오늘 계획 <span class="title-date" id="titleDate"></span></h1>
     <div class="tabs" role="tablist">
       <button class="tab" id="tabDay" role="tab" aria-selected="true">하루 계획</button>
       <button class="tab" id="tabWeek" role="tab" aria-selected="false">주간 결과</button>
@@ -333,6 +334,7 @@
 
   function render() {
     var isDay = view === 'day';
+    $('titleDate').textContent = '(' + md(todayKey()) + ')'; // 제목에는 항상 실제 오늘 날짜
     $('dayView').hidden = !isDay;
     $('weekView').hidden = isDay;
     $('tabDay').setAttribute('aria-selected', String(isDay));
