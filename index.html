@@ -156,7 +156,6 @@
       <button id="prevDay" aria-label="하루 전으로 이동">◀ 어제</button>
       <div class="mid">
         <div class="label" id="dayLabel"></div>
-        <span class="sub-tag" id="todayTag">오늘</span>
         <button class="sub-btn" id="goToday" hidden>오늘</button>
       </div>
       <button id="nextDay" aria-label="하루 뒤로 이동">내일 ▶</button>
@@ -345,8 +344,10 @@
 
   function renderDay() {
     var isToday = curDay === todayKey();
-    $('dayLabel').textContent = fullLabel(curDay);
-    $('todayTag').hidden = !isToday;
+    // 오늘이면 "오늘 (12월 17일, 목)", 다른 날이면 "12월 16일 (수)"
+    $('dayLabel').textContent = isToday
+      ? '오늘 (' + md(curDay) + ', ' + WEEKDAYS[dateOf(curDay).getDay()] + ')'
+      : fullLabel(curDay);
     $('goToday').hidden = isToday;
 
     var s = statsOf(curDay);
